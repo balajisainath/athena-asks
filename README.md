@@ -7,7 +7,7 @@ handles **off-topic, jailbreak and distress** messages safely, and **scores the 
 without rewarding length.
 
 - Story: *The UK's social media ban for under-16s* (Dec 2026), with Australian evidence: [context pack](context_packs/uk-under16-social-media-ban/pack.yaml)
-- Design note (≤2 pages): [docs/DESIGN_NOTE.md](docs/DESIGN_NOTE.md)
+- Design note: [docs/DESIGN_NOTE.md](docs/DESIGN_NOTE.md)
 - Eval cases and results, failures included: [evals/](evals/)
 
 ## Run it
