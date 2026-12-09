@@ -1,13 +1,47 @@
-# secrets: only the README is tracked
+# --- Secrets: never commit these ---------------------------------------------
+# Only the README in secrets/ is tracked; key files live next to it.
 secrets/*
 !secrets/README.md
 .env
 .env.*
 !.env.example
+*.pem
+*.key
+*.pfx
+*.p12
 
+# --- Python -------------------------------------------------------------------
 .venv/
+venv/
 __pycache__/
-*.pyc
-.ruff_cache/
+*.py[cod]
 .pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# --- Build output (uv build / hatchling) --------------------------------------
+dist/
+build/
+*.egg-info/
+
+# --- App output ---------------------------------------------------------------
+# Draft context packs from `athena-asks news draft` are not reviewed yet.
 context_packs/_drafts/
+# Default label of `evals/run_evals.py`; named runs (e.g. offline-rules) are kept.
+evals/results/mock.json
+evals/results/mock.md
+*.log
+dump.rdb
+
+# --- Editors, OS and local tools ----------------------------------------------
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+.claude/settings.local.json
