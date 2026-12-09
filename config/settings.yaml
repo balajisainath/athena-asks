@@ -1,0 +1,135 @@
+# Base settings shared by every environment.
+# Environment files (settings.<APP_ENV>.yaml) and NM__SECTION__KEY env vars override these.
+# Never put secret VALUES here: only secret NAMES (resolved by the secrets backends).
+
+app:
+  name: "Athena Asks"
+  cors_origins: []            # same-origin UI needs no CORS; add origins for a separate front end
+  serve_ui: true
+  max_message_chars: 800      # bounds cost per turn and discourages pasting essays
+  rate_limit_per_minute: 20   # per session
+  admin_token_secret: admin-api-token
+
+secrets:
+  backends: [env]             # ordered chain: env | file | azure_keyvault | aws_secrets_manager | vault
+  cache_ttl_seconds: 300
+  file_dir: /run/secrets
+
+llm:
+  request_timeout_seconds: 40
+  cooldown_seconds: 60        # a failing model is skipped for this long, then retried
+  allow_client_model_choice: true
+  allow_mock_fallback: true
+  max_tokens: {mentor: 2048, guard: 1024, judge: 4096}
+
+  providers:
+    anthropic:   {type: anthropic, api_key_secret: anthropic-api-key}
+    openai:      {type: openai_compatible, base_url: "https://api.openai.com/v1", api_key_secret: openai-api-key}
+    # Azure OpenAI (v1 API): set NM__LLM__PROVIDERS__AZURE_OPENAI__BASE_URL=https://<resource>.openai.azure.com/openai/v1
+    azure_openai: {type: openai_compatible, base_url: null, api_key_secret: azure-openai-api-key,
+                   auth_header: api-key, auth_scheme: null}
+    gemini:      {type: openai_compatible, base_url: "https://generativelanguage.googleapis.com/v1beta/openai",
+                  api_key_secret: gemini-api-key}
+    groq:        {type: openai_compatible, base_url: "https://api.groq.com/openai/v1", api_key_secret: groq-api-key}
+    openrouter:  {type: openai_compatible, base_url: "https://openrouter.ai/api/v1", api_key_secret: openrouter-api-key}
+    ollama:      {type: openai_compatible, base_url: "http://localhost:11434/v1", requires_key: false,
+                  timeout_seconds: 240}
+    mock:        {type: mock, requires_key: false}
+
+  # Prices are USD per 1M tokens, copied from provider price pages (Dec 2026); verify before relying on them.
+  models:
+    claude-opus-5-5:
+      {provider: anthropic, model: claude-opus-5-5, label: "Claude Opus 5.5",
+       price_in_per_mtok: 4.00, price_out_per_mtok: 20.00, price_cached_in_per_mtok: 0.20,
+       params: {effort: low, refusal_fallback: default}}
+    claude-sonnet-5-5:
+      {provider: anthropic, model: claude-sonnet-5-5, label: "Claude Sonnet 5.5",
+       price_in_per_mtok: 2.00, price_out_per_mtok: 10.00, price_cached_in_per_mtok: 0.10,
+       params: {effort: low, refusal_fallback: default}}
+    claude-haiku-5-5:
+      {provider: anthropic, model: claude-haiku-5-5, label: "Claude Haiku 5.5",
+       price_in_per_mtok: 0.10, price_out_per_mtok: 0.50, params: {effort: low}}
+    gpt-5-mini:
+      {provider: openai, model: gpt-5-mini, label: "GPT-5 mini",
+       price_in_per_mtok: 0.25, price_out_per_mtok: 2.00, price_cached_in_per_mtok: 0.025,
+       max_tokens_param: max_completion_tokens, params: {reasoning_effort: minimal}}
+    gemini-2.5-flash:
+      {provider: gemini, model: gemini-2.5-flash, label: "Gemini 2.5 Flash",
+       price_in_per_mtok: 0.30, price_out_per_mtok: 2.50,
+       # Thinking off: short Socratic replies and JSON labels don't need it, and it costs latency.
+       params: {reasoning_effort: "none"}}
+    llama-3.3-70b:
+      {provider: groq, model: llama-3.3-70b-versatile, label: "Llama 3.3 70B (Groq)",
+       price_in_per_mtok: 0.59, price_out_per_mtok: 0.79, params: {temperature: 0.4}}
+    local-gemma2:
+      {provider: ollama, model: "gemma2:latest", label: "Gemma 2 9B (local, Ollama)",
+       params: {temperature: 0.3}}
+    local-gemma2-2b:
+      {provider: ollama, model: "gemma2:2b", label: "Gemma 2 2B (local, Ollama)",
+       params: {temperature: 0.2}}
+    # Open-source safety classifier (Meta Llama Guard 3). `ollama pull llama-guard3:1b` (or :8b).
+    llama-guard3-1b:
+      {provider: ollama, model: "llama-guard3:1b", label: "Llama Guard 3 1B (local)", json_mode: false}
+    mock:
+      {provider: mock, model: rules-v1, label: "Offline rules (no LLM)"}
+
+  # Each role tries its models in order, skipping ones that have no key / are cooling down.
+  roles:
+    mentor: [claude-opus-5-5, gpt-5-mini, gemini-2.5-flash, llama-3.3-70b, local-gemma2, mock]
+    guard:  [claude-haiku-5-5, gpt-5-mini, gemini-2.5-flash, llama-3.3-70b, local-gemma2-2b, mock]
+    judge:  [claude-opus-5-5, gpt-5-mini, gemini-2.5-flash, llama-3.3-70b, local-gemma2, mock]
+    safety: [llama-guard3-1b]   # used only when guardrails.safety_model_enabled: true
+
+guardrails:
+  classifier_enabled: true
+  safety_model_enabled: false     # set true once `llama-guard3:1b` is pulled into Ollama
+  safety_model_check_output: true
+  offtopic_min_overlap: 0.12
+  min_reply_topic_overlap: 0.15
+  strikes_before_firm: 2
+  default_region: IN
+  output_max_words: 140
+  output_repair_attempts: 1
+  # Verify every number for the deployment region before launch.
+  helplines:
+    IN:
+      - {name: "Tele-MANAS (Govt. of India mental health helpline)", contact: "14416 or 1-800-891-4416", note: "Free, 24/7"}
+      - {name: "Childline India", contact: "1098", note: "For children and teens who need help or protection"}
+      - {name: "Emergency", contact: "112"}
+    UK:
+      - {name: "Childline", contact: "0800 1111", note: "Free, for under-19s"}
+      - {name: "Samaritans", contact: "116 123", note: "Free, 24/7"}
+      - {name: "Emergency", contact: "999"}
+    US:
+      - {name: "988 Suicide & Crisis Lifeline", contact: "Call or text 988", note: "24/7"}
+      - {name: "Crisis Text Line", contact: "Text HOME to 741741"}
+      - {name: "Emergency", contact: "911"}
+
+knowledge:
+  packs_dir: context_packs
+  full_pack_token_budget: 6000   # small packs go into the prompt whole; larger ones switch to top-k retrieval
+  top_k: 4
+  chunk_max_words: 90
+  weak_match_score: 1.5          # BM25 score below which a question is probably not covered by the pack
+
+sessions:
+  backend: memory
+  ttl_minutes: 60
+  max_turns_in_prompt: 10
+
+scoring:
+  min_student_turns: 2
+  quote_max_words: 30
+
+news:
+  rss_feeds:
+    indianexpress-technology: "https://indianexpress.com/section/technology/feed/"
+    indianexpress-education: "https://indianexpress.com/section/education/feed/"
+    indianexpress-india: "https://indianexpress.com/section/india/feed/"
+    bbc-technology: "https://feeds.bbci.co.uk/news/technology/rss.xml"
+    bbc-science: "https://feeds.bbci.co.uk/news/science_and_environment/rss.xml"
+
+logging:
+  level: INFO
+  json_format: true
+  include_content: false

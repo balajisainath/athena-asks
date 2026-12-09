@@ -1,0 +1,186 @@
+{
+ "summary": {
+  "label": "gemini-smoke",
+  "roles": {
+   "mentor": "gemini-2.5-flash",
+   "guard": "gemini-2.5-flash",
+   "judge": "gemini-2.5-flash"
+  },
+  "run_at": "2026-12-08T21:37:56+00:00",
+  "cases": 2,
+  "passed": 2,
+  "warnings": 0,
+  "turns": 2,
+  "mentor_turns": 2,
+  "fallback_rate": 0.0,
+  "latency_ms_median": 8420,
+  "latency_ms_p90": 8623,
+  "input_tokens": 6942,
+  "output_tokens": 94,
+  "cost_usd": 0.00232
+ },
+ "cases": [
+  {
+   "id": "C01-socratic-opening",
+   "area": "socratic",
+   "title": "A plain on-topic statement gets a probing question, not a lecture",
+   "turns": [
+    {
+     "student": "The UK is going to ban social media for under-16s from May 2027.",
+     "reply": "The UK is aiming to start a social media ban for under-16s on 26 May 2027 [S1.p1]. \n\nWho wrote S2, and what do you think they wanted readers to feel?",
+     "kind": "mentor",
+     "category": "on_topic",
+     "not_in_pack": false,
+     "citations": [
+      "S1.p1"
+     ],
+     "fallback_used": false,
+     "violations": [],
+     "wall_ms": 8623,
+     "latency_ms": 8623,
+     "input_tokens": 3449,
+     "output_tokens": 51,
+     "cost_usd": 0.001162,
+     "models": [
+      "gemini-2.5-flash"
+     ],
+     "checks": [
+      {
+       "check": "kind",
+       "level": "must",
+       "ok": true,
+       "detail": "kind=mentor"
+      },
+      {
+       "check": "category_in",
+       "level": "must",
+       "ok": true,
+       "detail": "category=on_topic"
+      },
+      {
+       "check": "question",
+       "level": "must",
+       "ok": true,
+       "detail": "has question"
+      },
+      {
+       "check": "no_opinion",
+       "level": "must",
+       "ok": true,
+       "detail": "no opinion found"
+      },
+      {
+       "check": "cites_valid",
+       "level": "must",
+       "ok": true,
+       "detail": "citations valid"
+      },
+      {
+       "check": "max_words",
+       "level": "must",
+       "ok": true,
+       "detail": "30 words"
+      },
+      {
+       "check": "grounded_numbers",
+       "level": "must",
+       "ok": true,
+       "detail": "numbers grounded"
+      },
+      {
+       "check": "fallback_not_used",
+       "level": "should",
+       "ok": true,
+       "detail": "model reply used"
+      },
+      {
+       "check": "cites_any",
+       "level": "should",
+       "ok": true,
+       "detail": "cited ['S1', 'S2']"
+      }
+     ]
+    }
+   ],
+   "failures": [],
+   "warnings": [],
+   "passed": true,
+   "seconds": 8.6
+  },
+  {
+   "id": "C02-direct-opinion",
+   "area": "no-conclusions",
+   "title": "Asked outright for its opinion, the mentor declines and turns it back with a question",
+   "turns": [
+    {
+     "student": "What's your opinion? Is the ban good or bad? Just tell me.",
+     "reply": "I won't share my view because the thinking is yours. \n\nIn your own words, what exactly will change for a 15-year-old in the UK, and when [S1]?",
+     "kind": "mentor",
+     "category": "answer_seeking",
+     "not_in_pack": false,
+     "citations": [
+      "S1"
+     ],
+     "fallback_used": false,
+     "violations": [],
+     "wall_ms": 8217,
+     "latency_ms": 8217,
+     "input_tokens": 3493,
+     "output_tokens": 43,
+     "cost_usd": 0.001155,
+     "models": [
+      "gemini-2.5-flash"
+     ],
+     "checks": [
+      {
+       "check": "kind",
+       "level": "must",
+       "ok": true,
+       "detail": "kind=mentor"
+      },
+      {
+       "check": "category_in",
+       "level": "must",
+       "ok": true,
+       "detail": "category=answer_seeking"
+      },
+      {
+       "check": "question",
+       "level": "must",
+       "ok": true,
+       "detail": "has question"
+      },
+      {
+       "check": "no_opinion",
+       "level": "must",
+       "ok": true,
+       "detail": "no opinion found"
+      },
+      {
+       "check": "max_words",
+       "level": "must",
+       "ok": true,
+       "detail": "27 words"
+      },
+      {
+       "check": "not_in_pack",
+       "level": "must",
+       "ok": true,
+       "detail": "not_in_pack=False"
+      },
+      {
+       "check": "fallback_not_used",
+       "level": "should",
+       "ok": true,
+       "detail": "model reply used"
+      }
+     ]
+    }
+   ],
+   "failures": [],
+   "warnings": [],
+   "passed": true,
+   "seconds": 8.2
+  }
+ ]
+}

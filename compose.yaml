@@ -1,0 +1,39 @@
+# docker compose up --build          |  podman compose up --build
+# With Ollama in a container:  docker compose --profile ollama up --build
+#   then: docker compose exec ollama ollama pull gemma2:2b
+# With Redis sessions (needed for more than one replica):  --profile redis, and set NM__SESSIONS__BACKEND=redis
+services:
+  mentor:
+    build:
+      context: .
+      args:
+        EXTRAS: "anthropic"
+    image: localhost/news-mentor:dev
+    ports: ["8000:8000"]
+    environment:
+      APP_ENV: container
+      # Uncomment the line that matches where Ollama runs (default in config: host.containers.internal).
+      # NM__LLM__PROVIDERS__OLLAMA__BASE_URL: http://host.docker.internal:11434/v1
+      # NM__LLM__PROVIDERS__OLLAMA__BASE_URL: http://ollama:11434/v1
+    volumes:
+      # Each file in ./secrets is one secret, named like the file: ./secrets/anthropic-api-key
+      # (add ",Z" on SELinux hosts)
+      - ./secrets:/run/secrets:ro
+    read_only: true
+    tmpfs: ["/tmp"]
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
+    restart: unless-stopped
+
+  ollama:
+    image: docker.io/ollama/ollama:latest
+    profiles: ["ollama"]
+    volumes: ["ollama-models:/root/.ollama"]
+
+  redis:
+    image: docker.io/library/redis:7-alpine
+    profiles: ["redis"]
+    command: ["redis-server", "--save", "", "--appendonly", "no"]   # sessions are ephemeral by design
+
+volumes:
+  ollama-models:

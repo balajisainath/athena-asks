@@ -1,0 +1,16 @@
+# Production: secrets come from the platform vault; no silent fallback to the offline rules model.
+# The vault URL is injected by infrastructure: NM__SECRETS__AZURE_KEYVAULT_URL=https://nm-kv-<env>.vault.azure.net/
+app:
+  expose_debug: false
+
+secrets:
+  backends: [azure_keyvault, env]
+
+llm:
+  allow_client_model_choice: false
+  allow_mock_fallback: false
+
+logging:
+  level: INFO
+  json_format: true
+  include_content: false

@@ -1,0 +1,14 @@
+# Unit tests: deterministic, offline, no network.
+secrets:
+  backends: [env]
+
+llm:
+  allow_mock_fallback: true
+  roles:
+    mentor: [mock]
+    guard: [mock]
+    judge: [mock]
+
+logging:
+  level: WARNING
+  json_format: false

@@ -1,0 +1,19 @@
+# Containers on a laptop or a plain VM (Podman, Docker, Kubernetes without a cloud vault).
+# Secrets are files mounted at /run/secrets/<secret-name> (podman/docker secrets, K8s secret volumes);
+# plain environment variables still work as a fallback (OPENAI_API_KEY, ANTHROPIC_API_KEY, ...).
+secrets:
+  backends: [file, env]
+  file_dir: /run/secrets
+
+llm:
+  allow_mock_fallback: true
+  providers:
+    ollama:
+      # Ollama on the host machine. Podman: host.containers.internal. Docker Desktop: host.docker.internal.
+      # Ollama inside the same pod: http://localhost:11434/v1 (deploy/podman/run-pod.ps1 -WithOllama).
+      base_url: "http://host.containers.internal:11434/v1"
+
+logging:
+  level: INFO
+  json_format: true
+  include_content: false

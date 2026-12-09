@@ -1,0 +1,56 @@
+[project]
+name = "athena-asks"
+version = "0.1.0"
+description = "Athena Asks: a Socratic AI mentor that helps 14-18 year olds reason about a news story using a curated context pack."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "pydantic>=2.7",
+    "pyyaml>=6.0",
+    "httpx>=0.27",
+    "feedparser>=6.0",
+]
+
+[project.optional-dependencies]
+# Each LLM / secret backend is optional so the base image stays small.
+anthropic = ["anthropic>=2.0,<3"]
+azure = ["azure-identity>=1.17", "azure-keyvault-secrets>=4.8"]
+aws = ["boto3>=1.34"]
+redis = ["redis>=5.0"]
+all = ["athena-asks[anthropic,azure,aws,redis]"]
+
+[project.scripts]
+# Named after Athena, who disguised herself as Mentor in the Odyssey. `python -m app.cli` also works.
+athena-asks = "app.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8.0", "ruff>=0.6"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["app"]
+
+[tool.uv]
+# Installed (editable) so `uv sync` puts the athena-asks command on the PATH.
+package = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "RUF"]
+# B008: FastAPI's Depends() in defaults is the framework idiom. ISC004: the multi-line regex lists
+# concatenate on purpose and every entry is covered by a test.
+# E501: prompt and rubric text is kept on long lines so it reads as prose. RUF005: style only.
+ignore = ["B008", "ISC004", "E501", "RUF005"]
+

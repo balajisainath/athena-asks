@@ -1,0 +1,13 @@
+# secrets: only the README is tracked
+secrets/*
+!secrets/README.md
+.env
+.env.*
+!.env.example
+
+.venv/
+__pycache__/
+*.pyc
+.ruff_cache/
+.pytest_cache/
+context_packs/_drafts/

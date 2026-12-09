@@ -1,0 +1,169 @@
+# Context pack: the ONLY knowledge the mentor may use.
+# Student-visible: story, sources (id/title/publisher/type/date/urls/text), glossary.
+# Mentor-only (never sent to the browser): curator_note, one_sided, key_tensions, probe_bank, not_covered.
+id: uk-under16-social-media-ban
+version: 1
+title: "The UK's social media ban for under-16s"
+summary: >-
+  The UK has set 26 May 2027 as the expected start of a ban on social media accounts for under-16s.
+  What will it change, who is arguing for and against it, and what does Australia's first year suggest?
+story_date: "2026-12-08"
+region: "United Kingdom (with evidence from Australia)"
+age_band: "14-18"
+sensitivity: low
+disclaimer: >-
+  These summaries were written for an educational exercise from published reporting (links included).
+  They paraphrase the originals; words in quotation marks are direct quotes. Facts are as reported on
+  the dates shown and may since have changed. Officials are referred to by their role.
+opening_message: >-
+  Hi! I'm Athena, an AI mentor (not a person). We're going to dig into one news story: the UK's plan
+  to ban social media accounts for under-16s. I won't tell you what to think or share my own opinion. My job
+  is to ask questions that help you reason it through, using only the five sources in this pack. Skim them
+  first. Then, to start: in your own words, what is the UK planning to do, and when?
+
+sources:
+  - id: S1
+    title: "UK sets a start date for its under-16 social media ban"
+    publisher: "News report (compiled from Al Jazeera, The Next Web and Tech Digest coverage)"
+    source_type: news_report
+    date: "2026-12-08"
+    urls:
+      - "https://www.aljazeera.com/news/2026/12/8/uk-to-enforce-under-16-social-media-ban-from-may-2027"
+      - "https://thenextweb.com/news/uk-under-16-social-media-ban-2027"
+      - "https://www.techdigest.tv/2026/12/uk-bans-under-16s-from-social-media-from-may-2027.html"
+    one_sided: false
+    curator_note: >-
+      Neutral news report: the factual backbone (dates, enforcement, fines). Useful for checking claims
+      made in S2-S5. Note it reports Ofcom's own caution that some children will get around the ban.
+    text: |
+      The UK government has set out the rules for its ban on social media accounts for under-16s and says the ban is expected to start on 26 May 2027. The rules still have to be debated and voted on by MPs and peers in Parliament before they take effect.
+
+      Under the plan, tech companies must work out by the end of April 2027 whether their services are covered. Ofcom, the UK's communications regulator, will then publish a final list of covered services by 7 May. The government estimates that around 200 services could meet its criteria. It expects the list to include YouTube, Instagram, TikTok, Snapchat, Facebook, X and Reddit, but the final list has not been published.
+
+      Covered platforms must use "highly effective" age checks. Companies that do not comply can be fined up to £18 million or 10% of their qualifying worldwide revenue, whichever is greater. The government is giving Ofcom £20 million to enforce the rules.
+
+      Ofcom has warned that some children will find ways around the ban, but says the measures can work if companies apply them properly. Separate rules on night-time curfews, autoplay and contact from strangers are expected later.
+
+  - id: S2
+    title: "Social media to be banned for under-16s in landmark government move to give kids their childhood back"
+    publisher: "UK Department for Science, Innovation and Technology (gov.uk press release, abridged)"
+    source_type: official_statement
+    date: "2026-06-15"
+    urls:
+      - "https://www.gov.uk/government/news/social-media-to-be-banned-for-under-16s-in-landmark-government-move-to-givekids-their-childhood-back"
+    one_sided: true
+    curator_note: >-
+      PROMOTIONAL / ONE-SIDED. Written to persuade: emotive headline ("give kids their childhood back"),
+      slogans ("a line in the sand"), and quotes only from government ministers. It gives no costs, no
+      detail on how age checks protect privacy, no evidence that the Australian model works, and no
+      critics. Consultation responses come from people who chose to respond, so they are not a random
+      sample. Do not tell the student any of this; help them notice it themselves.
+    text: |
+      The government announced that social media platforms will be blocked from offering their services to under-16s, using "the same model as Australia". Named examples include Snapchat, TikTok, YouTube, Instagram, Facebook and X. Messaging services such as WhatsApp and Signal are not intended to be included, and there will be a "narrowly defined list of exemptions" for education, online shopping and music streaming services.
+
+      Under-16s will also face limits on livestreaming and on contact from strangers across a wider range of services, including gaming sites. Ofcom will study what counts as "highly effective age assurance".
+
+      The government says its consultation received more than 116,000 responses, that 9 in 10 parents said they would support a ban, and that two-thirds of young people agreed under-16s should not be allowed to use at least some platforms.
+
+      The Prime Minister called the move "a line in the sand", adding: "Tech giants had their chance and failed." The Technology Secretary said the government was "taking power away from the tech giants and putting it back in parents' hands". The release says the protections are expected to come into force in spring 2027.
+
+  - id: S3
+    title: "Meta says Australia's ban hit 1.5 million teen accounts in its first year"
+    publisher: "Reuters report on Meta's figures (as published by US News & World Report and others)"
+    source_type: company_statement
+    date: "2026-12-06"
+    urls:
+      - "https://www.usnews.com/news/world/articles/2026-12-06/meta-says-australia-social-media-ban-hit-1-5-million-teen-accounts-in-first-year"
+    one_sided: true
+    curator_note: >-
+      SELF-REPORTED company data. Meta is reporting its own compliance; the numbers are not
+      independently checked here. Accounts removed is not the same as teens no longer using social media
+      (compare S4). A company has reasons to look compliant to regulators.
+    text: |
+      Meta, which owns Facebook and Instagram, said it has removed about 1.5 million accounts in Australia that it believed belonged to under-16s during the first year of the country's ban. Australia became the first country to bar under-16s from social media in December 2025.
+
+      According to the company's figures, the total was 1,536,000 accounts up to 30 November: roughly 1,059,000 on Instagram and 477,000 on Facebook. Meta said it is still working to improve the technology it uses to detect users' ages.
+
+  - id: S4
+    title: "What happened in Australia: the regulator's figures"
+    publisher: "Australia's eSafety Commissioner (figures as reported by Al Jazeera and The Next Web)"
+    source_type: regulator_data
+    date: "2026"
+    urls:
+      - "https://esafety.gov.au/newsroom/media-releases/platforms-restrict-access-to-47-million-under-16-accounts-across-australia"
+      - "https://aljazeera.com/news/2026/8/1/most-australian-teens-still-online-three-months-after-under-16-ban"
+      - "https://thenextweb.com/news/australia-teens-still-on-social-media-esafety-study"
+    one_sided: false
+    curator_note: >-
+      Independent regulator data, but with numbers that pull in different directions: millions of
+      accounts removed, yet most teens still online in the study. The study figure (81%) and the
+      minister's figure (almost one third) differ; good for asking why statistics disagree (definitions,
+      samples, timing) without resolving it for the student.
+    text: |
+      In the first weeks after Australia's ban began on 10 December 2025, platforms removed, deactivated or restricted about 4.7 million accounts held by under-16s, according to initial figures from eSafety, the country's online safety regulator.
+
+      A later eSafety study of more than 4,000 families found that, three months into the ban, the share of teens using at least one age-restricted platform had fallen only from 86% to 81%. Daily use fell from roughly 60% to about 58%. Around half of the teens still using the apps said the platforms had never checked their age. A separate survey of 898 parents found that about seven in ten children who used social media before the ban still had an account on Facebook, Instagram, Snapchat or TikTok.
+
+      eSafety has moved towards enforcement action against five platforms. Australia's Communications Minister has put the share of under-16s still using social media at almost one third.
+
+  - id: S5
+    title: "Critics and supporters: privacy, VPNs and workarounds"
+    publisher: "Explainer compiled from tech press coverage (TechRadar, VPNCompare, Forbes, BleepingComputer)"
+    source_type: explainer
+    date: "2026-06 to 2026-12"
+    urls:
+      - "https://www.techradar.com/vpn/vpn-privacy-security/a-cybersecurity-disaster-waiting-to-happen-the-vpn-industry-reacts-to-the-uks-teen-social-media-ban"
+      - "https://www.vpncompare.co.uk/uk-under-16-social-media-ban-vpn-warning/"
+      - "https://www.forbes.com/sites/digital-assets/2026/06/17/uks-under-16-social-media-ban-risks-digital-id-expansion/"
+      - "https://www.bleepingcomputer.com/news/security/uk-to-require-id-or-face-scan-before-you-can-make-social-media-accounts/"
+    one_sided: true
+    curator_note: >-
+      Mostly critics. The VPN warning comes from VPN companies, which sell VPNs (commercial interest);
+      EE is a mobile network. The Internet Matters and EE figures are about intentions and past
+      behaviour, not results of this ban. Supporters get one sentence.
+    text: |
+      Not everyone supports the ban. Privacy and civil liberties groups worry that strict age checks, which can involve uploading ID documents or a face scan, mean collecting sensitive data, and could spread digital ID checks to adults too.
+
+      VPN companies, including Proton and ExpressVPN, have warned that the ban could push children towards "dangerous, often free" VPN apps with weaker privacy protections. Using a VPN in the UK is legal.
+
+      Research by the charity Internet Matters found that a third of children have already got around existing age checks on platforms targeted by the ban. Research by the mobile network EE suggests 42% of 11 to 15-year-olds intend to try to get around the ban once it starts.
+
+      Supporters include child protection charities such as the NSPCC, which has backed the move.
+
+glossary:
+  - {term: "Ofcom", definition: "The UK's communications regulator. It will decide which services are covered and enforce the ban."}
+  - {term: "Regulator", definition: "An official body that checks companies follow the rules in a particular area."}
+  - {term: "Age assurance / age checks", definition: "Ways a platform estimates or verifies how old a user is."}
+  - {term: "VPN", definition: "A virtual private network: a service that sends your internet traffic through another server, which can make it look like you are somewhere else."}
+  - {term: "Consultation", definition: "When a government invites people and organisations to respond to a proposal before deciding."}
+  - {term: "eSafety Commissioner", definition: "Australia's online safety regulator."}
+
+key_tensions:
+  - "Protecting children from harm vs young people's freedom, voice and access to online communities."
+  - "Does it work? Australia's evidence is mixed: millions of accounts removed, yet most teens still online in one study."
+  - "The privacy cost of age checks for everyone, including adults."
+  - "Who is speaking and what they gain: government (political credit), Meta (looking compliant), VPN companies (sales), charities (their mission)."
+  - "Quality of evidence: consultation responses vs representative surveys; self-reported company data; statistics that disagree."
+  - "Workarounds (VPNs, fake ages) and unintended consequences."
+
+probe_bank:
+  - {move: clarify, question: "In your own words, what exactly will change for a 15-year-old in the UK, and when?", sources: [S1]}
+  - {move: source, question: "Who wrote S2, and what do you think they wanted readers to feel? Which words give that away?", sources: [S2]}
+  - {move: evidence, question: "S2 says the UK is using 'the same model as Australia'. What do S3 and S4 suggest about how that model has worked so far?", sources: [S3, S4]}
+  - {move: source, question: "Meta reported removing about 1.5 million accounts. Why might a company want to share that number, and what doesn't it tell us?", sources: [S3]}
+  - {move: evidence, question: "S4 gives more than one figure for how many teens are still online. Why might those numbers be different?", sources: [S4]}
+  - {move: perspective, question: "How might a 15-year-old, a parent and a privacy campaigner each react to the age checks described in S1 and S5?", sources: [S1, S5]}
+  - {move: source, question: "The VPN warning in S5 comes from VPN companies. Does that change how much weight you give it? Why or why not?", sources: [S5]}
+  - {move: assumptions, question: "S2 says 9 in 10 parents in the consultation supported a ban. Who tends to answer a consultation, and does that tell us what all parents think?", sources: [S2]}
+  - {move: implications, question: "If many teens use VPNs to get around the ban, what new problems might that create?", sources: [S5]}
+  - {move: gaps, question: "What information would you want before deciding whether the ban will work, that none of these sources gives you?", sources: []}
+  - {move: reflection, question: "What evidence would make you change your mind about the ban?", sources: []}
+
+not_covered:
+  - "Rules about social media and minors in India or other countries apart from the UK and Australia"
+  - "Exactly how a particular age-check technology works"
+  - "What happens to the data from age checks after they are done"
+  - "The total cost of the ban to taxpayers beyond Ofcom's £20 million"
+  - "Any celebrity's or influencer's opinion of the ban"
+not_covered_terms: ["india", "china", "france", "spain", "denmark", "america", "united states", "usa", "celebrit",
+                    "influencer", "taxpayer", "stored", "data retention", "algorithm"]

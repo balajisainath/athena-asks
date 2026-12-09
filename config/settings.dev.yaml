@@ -1,0 +1,11 @@
+# Local development: keys from .env / shell, readable logs, offline fallback allowed.
+secrets:
+  backends: [file, env]
+  file_dir: ./secrets
+
+llm:
+  allow_mock_fallback: true
+
+logging:
+  level: INFO
+  json_format: false
